@@ -70,36 +70,21 @@
 
 <!-- Modal -->
 <div id="howItWorksModal" class="modal">
-    <div class="modal-content">
+    <div class="modal-content modal-video">
         <div class="modal-header">
             <h2>How Spendly Works</h2>
             <button class="modal-close" onclick="closeModal()">&times;</button>
         </div>
         <div class="modal-body">
-            <div class="modal-step">
-                <div class="step-number">1</div>
-                <div class="step-content">
-                    <h3>Log your expenses</h3>
-                    <p>Add any expense in seconds with our simple form. Just enter the amount, category, and description.</p>
-                </div>
+            <div class="video-wrapper">
+                <iframe
+                    id="videoPlayer"
+                    src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
             </div>
-            <div class="modal-step">
-                <div class="step-number">2</div>
-                <div class="step-content">
-                    <h3>Track your spending</h3>
-                    <p>See exactly where your money goes with visual breakdowns by category and time period.</p>
-                </div>
-            </div>
-            <div class="modal-step">
-                <div class="step-number">3</div>
-                <div class="step-content">
-                    <h3>Stay on budget</h3>
-                    <p>Get insights into your spending patterns and make informed decisions to reach your financial goals.</p>
-                </div>
-            </div>
-        </div>
-        <div class="modal-footer">
-            <a href="{{ url_for('register') }}" class="btn-primary">Get started for free</a>
         </div>
     </div>
 </div>
@@ -110,7 +95,13 @@ function openModal() {
 }
 
 function closeModal() {
-    document.getElementById('howItWorksModal').style.display = 'none';
+    const modal = document.getElementById('howItWorksModal');
+    const iframe = document.getElementById('videoPlayer');
+    const iframeSrc = iframe.src;
+
+    modal.style.display = 'none';
+    iframe.src = '';
+    iframe.src = iframeSrc;
 }
 
 window.onclick = function(event) {

@@ -638,51 +638,26 @@ a { color: inherit; text-decoration: none; }
 }
 
 .modal-body {
-    padding: 2rem;
+    padding: 0;
 }
 
-.modal-step {
-    display: flex;
-    gap: 1.5rem;
-    margin-bottom: 2rem;
+.modal-video .modal-content {
+    max-width: 900px;
 }
 
-.modal-step:last-child {
-    margin-bottom: 0;
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
 }
 
-.step-number {
-    flex-shrink: 0;
-    width: 40px;
-    height: 40px;
-    background: var(--accent);
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 1.125rem;
-}
-
-.step-content h3 {
-    font-family: var(--font-display);
-    font-size: 1.125rem;
-    color: var(--ink);
-    margin-bottom: 0.5rem;
-}
-
-.step-content p {
-    font-size: 0.9rem;
-    color: var(--ink-muted);
-    line-height: 1.6;
-}
-
-.modal-footer {
-    padding: 1.5rem 2rem;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: center;
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
 }
 
 /* ------------------------------------------------------------------ */
